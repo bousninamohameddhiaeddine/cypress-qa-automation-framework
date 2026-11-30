@@ -66,7 +66,10 @@ describe("Paiement - validation de la carte", { tags: "@regression" }, () => {
   // Si le site accepte → écart à documenter dans un Bug lié à QAP-84 (le test reste rouge).
   // ---------------------------------------------------------------
   paymentData.invalidFormat.forEach((row) => {
-    it(`[${row.jira}] Refuse le paiement - ${row.case}`, () => {
+    // Bug connu QAP-86 : le site accepte tous les formats invalides.
+    // Quarantaine : tag @known-bug (exécuté à part avec npm run test:known-bugs)
+    // et retries: 0 → inutile de réessayer un défaut connu (gain de temps).
+    it(`[${row.jira}] Refuse le paiement - ${row.case}`, { tags: "@known-bug", retries: 0 }, () => {
       goToPayment();
       PaymentPage.fillCard(checkoutData.card, row);
 
