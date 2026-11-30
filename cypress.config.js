@@ -1,5 +1,6 @@
 const { defineConfig } = require("cypress");
 const fs = require("fs");
+const path = require("path");
 const { plugin: cypressGrepPlugin } = require("@cypress/grep/plugin");
 
 module.exports = defineConfig({
@@ -23,6 +24,16 @@ module.exports = defineConfig({
       // En "cypress run" seulement : ne pas garder l'historique des commandes des
       // anciens tests (économise la mémoire). Dans "cypress open", on le garde pour déboguer.
       if (!config.isInteractive) config.numTestsKeptInMemory = 0;
+
+      // Un dossier de captures et de téléchargements par navigateur :
+      // --expose browserFolder=firefox → cypress/screenshots/firefox, cypress/downloads/firefox
+      // (Cypress 16.4 ignore "--config screenshotsFolder=…/firefox" : la valeur revient
+      // à "cypress/screenshots". On fixe donc les dossiers ici.)
+      const folder = config.expose && config.expose.browserFolder;
+      if (folder) {
+        config.screenshotsFolder = path.join(config.screenshotsFolder, folder);
+        config.downloadsFolder = path.join(config.downloadsFolder, folder);
+      }
       return config;
     },
     viewportWidth: 1366,

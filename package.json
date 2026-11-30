@@ -11,9 +11,9 @@
     "test:regression": "cypress run --browser chrome --expose grepTags=@regression",
     "test:stable": "cypress run --browser chrome --expose grepTags=-@known-bug,grepOmitFiltered=true",
     "test:known-bugs": "cypress run --browser chrome --expose grepTags=@known-bug,grepFilterSpecs=true,grepOmitFiltered=true",
-    "test:chrome": "cypress run --browser chrome --config screenshotsFolder=cypress/screenshots/chrome,downloadsFolder=cypress/downloads/chrome --expose grepTags=-@known-bug,grepOmitFiltered=true",
-    "test:firefox": "cypress run --browser firefox --config screenshotsFolder=cypress/screenshots/firefox,downloadsFolder=cypress/downloads/firefox --expose grepTags=-@known-bug,grepOmitFiltered=true",
-    "test:edge": "cypress run --browser edge --config screenshotsFolder=cypress/screenshots/edge,downloadsFolder=cypress/downloads/edge --expose grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:chrome": "cypress run --browser chrome --expose browserFolder=chrome,grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:firefox": "cypress run --browser firefox --expose browserFolder=firefox,grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:edge": "cypress run --browser edge --expose browserFolder=edge,grepTags=-@known-bug,grepOmitFiltered=true",
     "test:all-browsers": "run-s --continue-on-error test:chrome test:firefox test:edge"
   },
   "repository": {
