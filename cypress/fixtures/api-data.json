@@ -1,0 +1,108 @@
+{
+  "messages": {
+    "notSupported": "This request method is not supported."
+  },
+
+  "lists": [
+    {
+      "jira": "QAP-91",
+      "case": "API01 - Liste de tous les produits",
+      "url": "/api/productsList",
+      "listKey": "products",
+      "itemKeys": ["id", "name", "price", "brand", "category"],
+      "smoke": true
+    },
+    {
+      "jira": "QAP-93",
+      "case": "API03 - Liste de toutes les marques",
+      "url": "/api/brandsList",
+      "listKey": "brands",
+      "itemKeys": ["id", "brand"]
+    }
+  ],
+
+  "notAllowed": [
+    { "jira": "QAP-92", "case": "API02 - POST sur la liste des produits", "method": "POST", "url": "/api/productsList" },
+    { "jira": "QAP-94", "case": "API04 - PUT sur la liste des marques", "method": "PUT", "url": "/api/brandsList" },
+    { "jira": "QAP-97", "case": "API09 - DELETE sur verifyLogin", "method": "DELETE", "url": "/api/verifyLogin" }
+  ],
+
+  "search": {
+    "valid": [
+      { "jira": "QAP-95", "case": "API05 - Recherche top", "term": "top" },
+      { "jira": "QAP-95", "case": "API05 - Recherche tshirt", "term": "tshirt" },
+      { "jira": "QAP-95", "case": "API05 - Recherche jean", "term": "jean" }
+    ],
+    "invalid": [
+      { "jira": "QAP-105", "case": "API05-N1 - Terme inexistant", "term": "zzzinexistant123", "expectedCount": 0 }
+    ],
+    "missingParam": {
+      "jira": "QAP-100",
+      "case": "API06 - Recherche sans le paramètre search_product",
+      "responseCode": 400,
+      "message": "search_product parameter is missing"
+    }
+  },
+
+  "verifyLogin": {
+    "valid": {
+      "jira": "QAP-99",
+      "case": "API07 - Identifiants valides (compte de test)",
+      "responseCode": 200,
+      "message": "User exists!"
+    },
+    "invalid": [
+      {
+        "jira": "QAP-96",
+        "case": "API08 - Sans courriel",
+        "body": { "password": "Test1234!" },
+        "responseCode": 400,
+        "message": "email or password parameter is missing"
+      },
+      {
+        "jira": "QAP-98",
+        "case": "API10 - Compte inexistant",
+        "body": { "email": "nobody.qa.api@example.com", "password": "Test1234!" },
+        "responseCode": 404,
+        "message": "User not found!"
+      }
+    ]
+  },
+
+  "account": {
+    "lifecycle": {
+      "jira": ["QAP-101", "QAP-99", "QAP-104", "QAP-103", "QAP-102", "QAP-98"],
+      "case": "Cycle de vie d'un compte : créer, vérifier, lire, modifier, relire, supprimer",
+      "update": { "field": "city", "apiField": "city", "value": "Quebec" }
+    },
+    "created": { "responseCode": 201, "message": "User created!" },
+    "updated": { "responseCode": 200, "message": "User updated!" },
+    "deleted": { "responseCode": 200, "message": "Account deleted!" },
+    "duplicate": {
+      "jira": "QAP-106",
+      "case": "API11-N1 - Courriel déjà utilisé",
+      "responseCode": 400,
+      "message": "Email already exists!"
+    },
+    "missingEmail": {
+      "jira": "QAP-107",
+      "case": "API11-N2 - Création sans le paramètre email",
+      "responseCode": 400,
+      "message": "email parameter is missing"
+    },
+    "wrongPassword": {
+      "jira": "QAP-108",
+      "case": "API12-N1 - Suppression avec un mauvais mot de passe",
+      "password": "MauvaisMotDePasse1!",
+      "responseCode": 404,
+      "message": "Account not found!"
+    },
+    "unknownDetail": {
+      "jira": "QAP-109",
+      "case": "API14-N1 - Détail d'un compte inexistant",
+      "email": "nobody.qa.api@example.com",
+      "responseCode": 404,
+      "message": "Account not found with this email"
+    }
+  }
+}

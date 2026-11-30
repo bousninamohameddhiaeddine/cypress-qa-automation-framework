@@ -4,6 +4,7 @@
 import { screenshotName } from "./screenshot";
 import { HeaderLocators } from "../pages/locators";
 import LoginPage from "../pages/LoginPage";
+import { toApiAccount } from "./testUser";
 
 // ---------------------------------------------------------------------
 // Captures
@@ -90,25 +91,7 @@ Cypress.Commands.add("login", (email, password) => {
 // "u" = utilisateur au format de register-data.json (voir support/testUser.js) ;
 // la commande le convertit au format de l'API.
 Cypress.Commands.add("createAccountByApi", (u) => {
-  const body = {
-    name: u.name,
-    email: u.email,
-    password: u.password,
-    title: u.title,
-    birth_date: u.day,
-    birth_month: u.month,
-    birth_year: u.year,
-    firstname: u.firstName,
-    lastname: u.lastName,
-    company: u.company,
-    address1: u.address,
-    address2: u.address2,
-    country: u.country,
-    zipcode: u.zipcode,
-    state: u.state,
-    city: u.city,
-    mobile_number: u.mobile,
-  };
+  const body = toApiAccount(u);
   cy.request({ method: "POST", url: "/api/createAccount", form: true, body, log: false })
     .its("body")
     .should("contain", "User created!");
@@ -125,4 +108,21 @@ Cypress.Commands.add("deleteAccountByApi", (email, password) => {
   })
     .its("body")
     .should("contain", "Account deleted!");
+});
+
+// ---------------------------------------------------------------------
+// API (tests d'API, semaine 3 — QAP-69)
+// ---------------------------------------------------------------------
+// cy.api(method, url, body) : appelle l'API du site et renvoie { status, body }
+// - form: true              → paramètres envoyés comme un formulaire (ce qu'attend ce site)
+// - failOnStatusCode: false → on veut TESTER les erreurs, pas que Cypress s'arrête dessus
+// - le corps est converti en objet s'il arrive en texte (ce site renvoie du texte)
+// Note QA : ce site répond toujours HTTP 200, le vrai code est dans body.responseCode
+Cypress.Commands.add("api", (method, url, body) => {
+  return cy
+    .request({ method, url, form: true, body, failOnStatusCode: false })
+    .then((res) => ({
+      status: res.status,
+      body: typeof res.body === "string" ? JSON.parse(res.body) : res.body,
+    }));
 });
