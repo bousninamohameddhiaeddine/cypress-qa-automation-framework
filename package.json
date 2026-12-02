@@ -15,7 +15,11 @@
     "test:firefox": "cypress run --browser firefox --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=firefox,grepTags=-@known-bug,grepOmitFiltered=true",
     "test:edge": "cypress run --browser edge --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=edge,grepTags=-@known-bug,grepOmitFiltered=true",
     "test:all-browsers": "run-s --continue-on-error test:chrome test:firefox test:edge",
-    "test:api": "cypress run --browser chrome --spec \"cypress/e2e/api/**/*.cy.js\""
+    "test:api": "cypress run --browser chrome --spec \"cypress/e2e/api/**/*.cy.js\"",
+    "test:chrome:full": "cypress run --browser chrome --headed --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=chrome",
+    "test:firefox:full": "cypress run --browser firefox --headed --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=firefox",
+    "test:edge:full": "cypress run --browser edge --headed --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=edge",
+    "test:all-browsers:full": "run-s --continue-on-error test:chrome:full test:firefox:full test:edge:full"
   },
   "repository": {
     "type": "git",

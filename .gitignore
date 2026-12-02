@@ -155,6 +155,8 @@ cypress.env.json
 .env
 # Notes personnelles (non publiées)
 docs/discussion-claude-*.md
+# Supports de cours (PDF, non publiés)
+docs/*.pdf
 
 # Fichiers téléchargés par les tests (facture QAP-32)
 cypress/downloads/
