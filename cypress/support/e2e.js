@@ -45,6 +45,8 @@ afterEach(function () {
   }
 
   if (failed && !Cypress.config("isInteractive")) return; // déjà prise par Cypress
+  // Tests d'API : pas de page à capturer (le .txt d'erreur suffit en cas d'échec)
+  if (!failed && /[\\/]api[\\/]/.test(Cypress.spec.relative)) return;
   if (!failed && state !== "passed") return;
   if (!failed && Cypress.validationCaptured) return; // déjà prise dans le test
 

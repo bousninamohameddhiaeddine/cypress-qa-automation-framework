@@ -70,7 +70,10 @@ describe("Panier", { tags: "@regression" }, () => {
   // passait sans rien prouver (faux positif). Compte jetable créé par l'API, supprimé à la fin.
   // ---------------------------------------------------------------
   data.invalidQuantity.forEach((row) => {
-    it(`[${row.jira}] Refuse l'ajout au panier - ${row.case}`, () => {
+    // Bug connu QAP-85 : reste rouge tant que le site accepte la valeur.
+    // Quarantaine : tag @known-bug (exécuté à part avec npm run test:known-bugs)
+    // et retries: 0 → inutile de réessayer un défaut connu (gain de temps).
+    it(`[${row.jira}] Refuse l'ajout au panier - ${row.case}`, { tags: "@known-bug", retries: 0 }, () => {
       const u = newTestUser();
       createAccountAndLogin(u);
 

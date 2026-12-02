@@ -123,7 +123,9 @@ describe("Commande", { tags: "@regression" }, () => {
   // ---------------------------------------------------------------
   it("[QAP-32] Téléchargement de la facture", () => {
     const u = newTestUser();
-    cy.task("deleteFile", data.invoiceFile); // pas d'ancienne facture
+    // Dossier de téléchargement du navigateur en cours (un dossier par navigateur)
+    const invoice = `${Cypress.config("downloadsFolder")}/${data.invoiceFile}`;
+    cy.task("deleteFile", invoice); // pas d'ancienne facture
 
     addTwoProductsAndOpenCart();
     CartPage.proceedToCheckout();
@@ -133,7 +135,7 @@ describe("Commande", { tags: "@regression" }, () => {
     checkoutAndPay(u);
 
     PaymentPage.downloadInvoice();
-    cy.readFile(data.invoiceFile, { timeout: 15000 })
+    cy.readFile(invoice, { timeout: 15000 })
       .should("not.be.empty")
       .and("contain", u.firstName)
       .and("contain", u.lastName);

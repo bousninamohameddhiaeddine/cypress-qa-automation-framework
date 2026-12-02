@@ -8,7 +8,14 @@
     "test": "cypress run --browser chrome",
     "test:ui": "cypress run --browser chrome --spec \"cypress/e2e/ui/**/*.cy.js\"",
     "test:smoke": "cypress run --browser chrome --expose grepTags=@smoke,grepFilterSpecs=true,grepOmitFiltered=true",
-    "test:regression": "cypress run --browser chrome --expose grepTags=@regression"
+    "test:regression": "cypress run --browser chrome --expose grepTags=@regression",
+    "test:stable": "cypress run --browser chrome --expose grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:known-bugs": "cypress run --browser chrome --expose grepTags=@known-bug,grepFilterSpecs=true,grepOmitFiltered=true",
+    "test:chrome": "cypress run --browser chrome --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=chrome,grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:firefox": "cypress run --browser firefox --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=firefox,grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:edge": "cypress run --browser edge --spec \"cypress/e2e/verification.cy.js,cypress/e2e/ui/**/*.cy.js\" --expose browserFolder=edge,grepTags=-@known-bug,grepOmitFiltered=true",
+    "test:all-browsers": "run-s --continue-on-error test:chrome test:firefox test:edge",
+    "test:api": "cypress run --browser chrome --spec \"cypress/e2e/api/**/*.cy.js\""
   },
   "repository": {
     "type": "git",
@@ -24,6 +31,7 @@
   "homepage": "https://github.com/bousninamohameddhiaeddine/cypress-qa-automation-framework#readme",
   "devDependencies": {
     "@cypress/grep": "^7.0.0",
-    "cypress": "^16.4.0"
+    "cypress": "^16.4.0",
+    "npm-run-all2": "^9.1.0"
   }
 }

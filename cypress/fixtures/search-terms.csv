@@ -1,0 +1,6 @@
+jira,case,term,expected
+QAP-125,Terme existant (dress),dress,results
+QAP-125,Terme existant (saree),saree,results
+QAP-125,Terme existant (polo),polo,results
+QAP-125,Terme inexistant,zzzinexistant123,none
+QAP-125,Caractères spéciaux,@@@,none

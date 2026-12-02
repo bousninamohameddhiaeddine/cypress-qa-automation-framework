@@ -8,5 +8,5 @@
     "expiryYear": "2030"
   },
   "orderConfirmed": "Congratulations! Your order has been confirmed!",
-  "invoiceFile": "cypress/downloads/invoice.txt"
+  "invoiceFile": "invoice.txt"
 }
