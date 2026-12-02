@@ -1,0 +1,122 @@
+{
+  "baseUrl": "https://restful-booker.herokuapp.com",
+
+  "credentials": {
+    "valid": { "username": "admin", "password": "password123" },
+    "invalid": { "username": "admin", "password": "MauvaisMotDePasse1!" }
+  },
+
+  "booking": {
+    "firstname": "Qa",
+    "lastname": "Cypress",
+    "totalprice": 150,
+    "depositpaid": true,
+    "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-15" },
+    "additionalneeds": "Breakfast"
+  },
+
+  "auth": {
+    "valid": {
+      "jira": "QAP-112",
+      "case": "RB01 - Obtenir un jeton d'authentification",
+      "smoke": true
+    },
+    "invalid": {
+      "jira": "QAP-113",
+      "bug": "QAP-126",
+      "case": "RB01-N1 - Jeton refusé avec de mauvais identifiants",
+      "status": 401,
+      "reason": "Bad credentials"
+    }
+  },
+
+  "create": {
+    "jira": "QAP-114",
+    "case": "RB02 - Créer une réservation",
+    "status": 200
+  },
+
+  "read": {
+    "jira": "QAP-115",
+    "case": "RB03 - Lire une réservation par son identifiant"
+  },
+
+  "readUnknown": {
+    "jira": "QAP-116",
+    "case": "RB03-N1 - Lire une réservation inexistante",
+    "id": 999999999,
+    "status": 404
+  },
+
+  "update": {
+    "jira": "QAP-117",
+    "case": "RB04 - Modifier une réservation avec le jeton (PUT)",
+    "changes": {
+      "lastname": "Modifie",
+      "totalprice": 200,
+      "depositpaid": false,
+      "additionalneeds": "Lunch"
+    }
+  },
+
+  "updateForbidden": [
+    {
+      "jira": "QAP-118",
+      "case": "RB04-N1 - Modifier sans jeton",
+      "token": null,
+      "status": 403
+    },
+    {
+      "jira": "QAP-118",
+      "case": "RB04-N1 - Modifier avec un mauvais jeton",
+      "token": "jetoninvalide",
+      "status": 403
+    }
+  ],
+
+  "patch": {
+    "jira": "QAP-119",
+    "case": "RB05 - Modification partielle d'une réservation (PATCH)",
+    "changes": { "totalprice": 250 }
+  },
+
+  "delete": {
+    "jira": "QAP-120",
+    "case": "RB06 - Supprimer une réservation avec le jeton",
+    "status": 201,
+    "statusAfter": 404
+  },
+
+  "deleteForbidden": {
+    "jira": "QAP-121",
+    "case": "RB06-N1 - Supprimer une réservation sans jeton",
+    "status": 403
+  },
+
+  "invalidBookings": [
+    {
+      "jira": "QAP-122",
+      "bug": "QAP-127",
+      "case": "RB02-N1 - Créer une réservation sans le champ firstname",
+      "remove": ["firstname"],
+      "changes": {},
+      "status": 400
+    },
+    {
+      "jira": "QAP-123",
+      "bug": "QAP-128",
+      "case": "RB02-N2 - Créer une réservation avec un départ avant l'arrivée",
+      "remove": [],
+      "changes": { "bookingdates": { "checkin": "2027-01-15", "checkout": "2027-01-10" } },
+      "status": 400
+    },
+    {
+      "jira": "QAP-124",
+      "bug": "QAP-128",
+      "case": "RB02-N3 - Créer une réservation avec un prix négatif",
+      "remove": [],
+      "changes": { "totalprice": -100 },
+      "status": 400
+    }
+  ]
+}
